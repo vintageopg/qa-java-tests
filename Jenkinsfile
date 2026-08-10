@@ -6,10 +6,19 @@ pipeline {
     }
 
     stages {
+
         stage('Build') {
             steps {
                 sh 'mvn clean test'
             }
+        }
+    }
+
+    post {
+        always {
+            allure results: [
+                [path: 'target/allure-results']
+            ]
         }
     }
 }
