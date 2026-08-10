@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -33,7 +34,7 @@ pipeline {
     post {
         always {
             allure results: [
-                [path: 'target/allure-results']
+                [path: 'allure-results']
             ]
         }
     }
