@@ -13,22 +13,22 @@
 
     <properties>
 
-        <!-- Версия Java проекта -->
+        <!-- Java -->
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
 
-        <!-- Кодировка -->
+        <!-- Encoding -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Версия Allure -->
+        <!-- Allure -->
         <allure.version>2.35.3</allure.version>
 
-        <!-- Версия AspectJ -->
+        <!-- AspectJ -->
         <aspectj.version>1.9.25</aspectj.version>
 
     </properties>
 
-    <!-- Управление версиями Allure -->
+    <!-- Allure dependency versions -->
     <dependencyManagement>
         <dependencies>
 
@@ -53,7 +53,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Allure + JUnit 4 -->
+        <!-- Allure JUnit 4 -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-junit4</artifactId>
@@ -63,9 +63,10 @@
     </dependencies>
 
     <build>
+
         <plugins>
 
-            <!-- Maven Surefire запускает тесты -->
+            <!-- Maven Surefire -->
             <plugin>
 
                 <groupId>org.apache.maven.plugins</groupId>
@@ -76,13 +77,13 @@
 
                     <testFailureIgnore>false</testFailureIgnore>
 
-                    <!-- Подключаем AspectJ -->
+                    <!-- AspectJ Java agent -->
                     <argLine>
                         -Dfile.encoding=${project.build.sourceEncoding}
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
 
-                    <!-- Подключаем Allure listener -->
+                    <!-- Allure JUnit 4 listener -->
                     <properties>
                         <property>
                             <name>listener</name>
@@ -105,7 +106,7 @@
                     <dependency>
                         <groupId>io.qameta.allure</groupId>
                         <artifactId>allure-junit4-aspect</artifactId>
-                        <scope>test</scope>
+                        <version>${allure.version}</version>
                     </dependency>
 
                 </dependencies>
@@ -113,6 +114,7 @@
             </plugin>
 
         </plugins>
+
     </build>
 
 </project>
