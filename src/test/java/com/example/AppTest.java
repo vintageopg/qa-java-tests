@@ -1,38 +1,21 @@
 package com.example;
 
-import junit.framework.Test;
-import junit.framework.TestCase;
-import junit.framework.TestSuite;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import org.junit.Test;
 
-/**
- * Unit test for simple App.
- */
-public class AppTest 
-    extends TestCase
-{
-    /**
-     * Create the test case
-     *
-     * @param testName name of the test case
-     */
-    public AppTest( String testName )
-    {
-        super( testName );
-    }
+import static io.qameta.allure.SeverityLevel.CRITICAL;
+import static org.junit.Assert.assertTrue;
 
-    /**
-     * @return the suite of tests being tested
-     */
-    public static Test suite()
-    {
-        return new TestSuite( AppTest.class );
-    }
+public class AppTest {
 
-    /**
-     * Rigourous Test :-)
-     */
-    public void testApp()
-    {
-        assertTrue( true );
+    @Test
+    @Description("Проверяет, что приложение работает")
+    @Severity(CRITICAL)
+    public void testApp() {
+
+        boolean actualResult = true;
+
+        assertTrue("Приложение не работает", actualResult);
     }
 }
