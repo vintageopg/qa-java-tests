@@ -2,7 +2,8 @@ pipeline {
     agent any
 
     environment {
-        PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+        JAVA_HOME = "/opt/homebrew/Cellar/openjdk/26.0.2/libexec/openjdk.jdk/Contents/Home"
+        PATH = "${JAVA_HOME}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
     }
 
     stages {
@@ -13,11 +14,10 @@ pipeline {
                     echo "===== JAVA ====="
                     echo "JAVA_HOME=$JAVA_HOME"
                     echo "PATH=$PATH"
-                    which java || true
-                    java -version || true
+                    which java
+                    java -version
 
                     echo "===== MAVEN ====="
-                    which mvn
                     mvn -version
                 '''
             }
@@ -27,6 +27,14 @@ pipeline {
             steps {
                 sh 'mvn clean test'
             }
+        }
+    }
+
+    post {
+        always {
+            allure results: [
+                [path: 'target/allure-results']
+            ]
         }
     }
 }
