@@ -34,7 +34,7 @@ pipeline {
     post {
         always {
             allure results: [
-                [path: 'allure-results']
+                [path: 'target/allure-results']
             ]
         }
     }
